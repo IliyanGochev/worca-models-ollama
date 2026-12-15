@@ -1,6 +1,6 @@
 {
   "name": "worca-models-ollama",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "engines": { "worca-cc-api": ">=1" },
   "models": [
     {
@@ -20,7 +20,7 @@
       "env": {
         "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
         "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
-        "ANTHROPIC_MODEL": "deepseek-v4.1-flash:1017-cloud"
+        "ANTHROPIC_MODEL": "deepseek-v4.1-flash:1214-cloud"
       }
     },
     {
