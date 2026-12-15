@@ -1,8 +1,18 @@
 {
   "name": "worca-models-ollama",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "engines": { "worca-cc-api": ">=1" },
   "models": [
+    {
+      "id": "beam",
+      "label": "Beam (Ollama)",
+      "cost": { "perMtok": { "input": 0.125, "output": 0.40, "cacheRead": 0.015 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "beam:cloud"
+      }
+    },
     {
       "id": "deepseek-v4-1-flash",
       "label": "DeepSeek V4.1 Flash (Ollama)",
@@ -24,6 +34,16 @@
       }
     },
     {
+      "id": "ergo",
+      "label": "Ergo (Ollama)",
+      "cost": { "perMtok": { "input": 1.10, "output": 3.30, "cacheRead": 0.033 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "ergo:cloud"
+      }
+    },
+    {
       "id": "gemma4",
       "label": "Gemma 4 (Ollama)",
       "cost": { "perMtok": { "input": 0.14, "output": 0.40, "cacheRead": 0.05 } },
@@ -31,6 +51,16 @@
         "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
         "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
         "ANTHROPIC_MODEL": "gemma4:31b-cloud"
+      }
+    },
+    {
+      "id": "glm-5-4",
+      "label": "GLM 5.4 (Ollama)",
+      "cost": { "perMtok": { "input": 1.40, "output": 4.40, "cacheRead": 0.26 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "glm-5.4:cloud"
       }
     },
     {
@@ -84,6 +114,36 @@
       }
     },
     {
+      "id": "hy4",
+      "label": "Hunyuan 4 (Ollama)",
+      "cost": { "perMtok": { "input": 0.834, "output": 2.501, "cacheRead": 0.042 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "hy4:cloud"
+      }
+    },
+    {
+      "id": "inkling-2-small",
+      "label": "Inkling 2 Small (Ollama)",
+      "cost": { "perMtok": { "input": 0.30, "output": 1.00, "cacheRead": 0.03 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "inkling-2-small:cloud"
+      }
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "label": "Kimi K3.1 Pro (Ollama)",
+      "cost": { "perMtok": { "input": 2.00, "output": 10.00, "cacheRead": 0.20 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "kimi-k3.1-pro:cloud"
+      }
+    },
+    {
       "id": "kimi-k3",
       "label": "Kimi K3 (Ollama)",
       "cost": { "perMtok": { "input": 3.00, "output": 15.00, "cacheRead": 0.30 } },
@@ -114,6 +174,26 @@
       }
     },
     {
+      "id": "mimo-v2-6-flash",
+      "label": "MiMo V2.6 Flash (Ollama)",
+      "cost": { "perMtok": { "input": 0.14, "output": 0.28, "cacheRead": 0.0028 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "mimo-v2.6-flash:cloud"
+      }
+    },
+    {
+      "id": "mimo-v2-6-pro",
+      "label": "MiMo V2.6 Pro (Ollama)",
+      "cost": { "perMtok": { "input": 0.435, "output": 0.87, "cacheRead": 0.0036 } },
+      "env": {
+        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
+        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
+        "ANTHROPIC_MODEL": "mimo-v2.6-pro:cloud"
+      }
+    },
+    {
       "id": "minimax-m3",
       "label": "MiniMax M3 (Ollama)",
       "cost": { "perMtok": { "input": 0.60, "output": 2.40, "cacheRead": 0.12 } },
@@ -134,26 +214,6 @@
       }
     },
     {
-      "id": "minimax-m2-7",
-      "label": "MiniMax M2.7 (Ollama)",
-      "cost": { "perMtok": { "input": 0.30, "output": 1.20, "cacheRead": 0.06 } },
-      "env": {
-        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
-        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
-        "ANTHROPIC_MODEL": "minimax-m2.7:cloud"
-      }
-    },
-    {
-      "id": "mistral-large-3",
-      "label": "Mistral Large 3 (Ollama)",
-      "cost": { "perMtok": { "input": 0.50, "output": 1.50, "cacheRead": 0.50 } },
-      "env": {
-        "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
-        "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
-        "ANTHROPIC_MODEL": "mistral-large-3:675b-cloud"
-      }
-    },
-    {
       "id": "mistral-large-4",
       "label": "Mistral Large 4 (Ollama)",
       "cost": { "perMtok": { "input": 1.36, "output": 4.18, "cacheRead": 0.14 } },
@@ -164,13 +224,13 @@
       }
     },
     {
-      "id": "nemotron-3-nano",
-      "label": "Nemotron 3 Nano (Ollama)",
-      "cost": { "perMtok": { "input": 0.06, "output": 0.24, "cacheRead": 0.06 } },
+      "id": "muse-spark-open",
+      "label": "Muse Spark Open (Ollama)",
+      "cost": { "perMtok": { "input": 1.25, "output": 4.25, "cacheRead": 0.15 } },
       "env": {
         "ANTHROPIC_BASE_URL": { "secret": "ollama-base-url" },
         "ANTHROPIC_AUTH_TOKEN": { "secret": "ollama-api-key" },
-        "ANTHROPIC_MODEL": "nemotron-3-nano:30b-cloud"
+        "ANTHROPIC_MODEL": "muse-spark-open:cloud"
       }
     },
     {
